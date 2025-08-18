@@ -1,17 +1,17 @@
 import { IncomingMessage, ServerResponse } from 'http'
 import { serviceListEpisodes } from "../services/list-episodes-service"
 import { serviceFilterEpisodes } from '../services/filter-episodes-service';
-import { StatusCode } from '../utils/status-code';
+import { filterPodcastModel } from '../../models/filter-podcast-model';
 
 export const getListEpisodes = async(req : IncomingMessage, resp: ServerResponse) => {
 
     const content = await serviceListEpisodes();
-    resp.writeHead(StatusCode.OK, {"content-type":"application/json"});
-    resp.end(JSON.stringify(content));  
+    resp.writeHead(content.statusCode, {"content-type":"application/json"});
+    resp.end(JSON.stringify(content.body));  
 };
 
 export const getFilterEpisodes = async(req: IncomingMessage, resp: ServerResponse)=>{
-    const content = await serviceFilterEpisodes(req.url);
-    resp.writeHead(StatusCode.OK, {"content-type":"application/json"});
-    resp.end(JSON.stringify(content)); 
+    const content: filterPodcastModel = await serviceFilterEpisodes(req.url);
+    resp.writeHead(content.statusCode, {"content-type":"application/json"});
+    resp.end(JSON.stringify(content.body)); 
 }
