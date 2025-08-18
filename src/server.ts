@@ -1,10 +1,13 @@
 import * as http from 'http';
-import {getListEpisodes} from './controllers/podcasts-controller'
+import {getFilterEpisodes, getListEpisodes} from './controllers/podcasts-controller'
 
 const server = http.createServer(
     async(req: http.IncomingMessage, resp: http.ServerResponse) => {
-        if(req.method === "GET"){
+        if(req.method === "GET" && req.url === "/api/list"){
             await getListEpisodes(req, resp);
+        }
+        else if(req.method === "GET" && req.url === "/api/episode"){
+            await getFilterEpisodes(req, resp);
         }
     }
 );
